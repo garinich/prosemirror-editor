@@ -1,0 +1,23 @@
+<div class="layout">
+  <header class="topbar">
+    <div class="brand">{{ title }}</div>
+
+    <nav class="nav" aria-label="Primary">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-btn">
+        Home
+      </a>
+
+      <a routerLink="/editor" routerLinkActive="active" class="nav-btn">
+        Editor
+      </a>
+      
+      <a routerLink="/prosemirror" routerLinkActive="active" class="nav-btn">
+        ProseMirror
+      </a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

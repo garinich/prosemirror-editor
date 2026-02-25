@@ -1,0 +1,44 @@
+<section class="page">
+  <header class="page-header">
+    <h1>Editor</h1>
+    <p class="muted">Powered by ngx-editor (ProseMirror).</p>
+    <p class="muted">Page URL: {{ currentUrl }}</p>
+  </header>
+
+  <div class="NgxEditor__Wrapper editor-wrapper">
+    <div class="editor-menu-row">
+      <ngx-editor-menu [editor]="editor"></ngx-editor-menu>
+
+      <label class="table-menu">
+        <span class="table-menu-label">Table</span>
+        <select
+          #tableSelect
+          class="table-menu-select"
+          (change)="handleTableMenuChange(tableSelect.value); tableSelect.value = ''"
+        >
+          <option value="" selected disabled>Actions</option>
+          <option value="insert">Insert table</option>
+          <option value="row-before">Row before</option>
+          <option value="row-after">Row after</option>
+          <option value="row-delete">Delete row</option>
+          <option value="col-before">Column before</option>
+          <option value="col-after">Column after</option>
+          <option value="col-delete">Delete column</option>
+          <option value="merge">Merge cells</option>
+          <option value="split">Split cell</option>
+          <option value="header-row">Toggle header row</option>
+          <option value="header-col">Toggle header column</option>
+          <option value="header-cell">Toggle header cell</option>
+          <option value="delete-table">Delete table</option>
+        </select>
+      </label>
+    </div>
+    <ngx-editor
+      [editor]="editor"
+      [(ngModel)]="html"
+      [disabled]="false"
+      [placeholder]="'Type here...'"
+    ></ngx-editor>
+  </div>
+</section>
+

@@ -1,0 +1,19 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Import ProseMirror toolbar/menu styles */
+@import 'prosemirror-menu/style/menu.css';
+@import 'prosemirror-example-setup/style/style.css';
+
+@import 'prosemirror-tables/style/tables.css';
+
+/* Make all editor tables use black borders */
+.NgxEditor__Wrapper .ProseMirror table,
+.NgxEditor__Wrapper .ProseMirror td,
+.NgxEditor__Wrapper .ProseMirror th {
+  border: 1px solid #000 !important;
+}
+
+.pm-editor-host .ProseMirror table td,
+.pm-editor-host .ProseMirror table th {
+  border: 1px solid #000;
+}

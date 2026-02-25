@@ -1,0 +1,22 @@
+<section class="page">
+  <header class="page-header">
+    <h1>ProseMirror Editor</h1>
+    <p class="muted">Using the local <strong>app-prosemirror-editor</strong> component.</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <app-prosemirror-editor
+      formControlName="body"
+      placeholder="Write your content here…"
+      [minHeight]="220"
+    ></app-prosemirror-editor>
+
+    <p *ngIf="bodyControl.invalid && bodyControl.touched" class="error">Content is required.</p>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid">Save</button>
+    </div>
+  </form>
+
+  <section class="preview" [innerHTML]="safeBody"></section>
+</section>

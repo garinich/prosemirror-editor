@@ -1,0 +1,11 @@
+<div
+  class="pm-editor-host"
+  [class.pm-editor--disabled]="disabled"
+  [style.min-height.px]="minHeight"
+>
+  <!-- Toolbar is injected by ProseMirror example-setup into the wrapper div -->
+  <div #editorContainer class="pm-editor-body"></div>
+
+  <!-- Placeholder (shown via CSS when doc is empty) -->
+  <span class="pm-editor-placeholder" aria-hidden="true">{{ placeholder }}</span>
+</div>

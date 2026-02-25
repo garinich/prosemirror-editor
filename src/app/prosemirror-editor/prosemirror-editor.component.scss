@@ -1,0 +1,323 @@
+// ─── Host wrapper ───────────────────────────────────────────────────────────
+.pm-editor-host {
+  --accent: #6c63ff;
+  --border: #d1d5db;
+  --border-focus: var(--accent);
+  --bg: #ffffff;
+  --toolbar-bg: #f9fafb;
+  --text: #111827;
+  --placeholder: #9ca3af;
+  --radius: 8px;
+  --shadow-focus: 0 0 0 3px rgba(108, 99, 255, 0.18);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: border-color 0.18s, box-shadow 0.18s;
+  font-family: 'Georgia', 'Times New Roman', serif;
+
+  &:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: var(--shadow-focus);
+  }
+
+  &.pm-editor--disabled {
+    opacity: 0.55;
+    pointer-events: none;
+    background: #f3f4f6;
+  }
+}
+
+// ─── ProseMirror core overrides ─────────────────────────────────────────────
+.pm-editor-body {
+  flex: 1;
+
+  // The ProseMirror example-setup injects a <div class="ProseMirror-menubar-wrapper">
+  .ProseMirror-menubar-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ProseMirror-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 6px 10px;
+    background: var(--toolbar-bg);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+
+    // Toolbar icon buttons
+    .ProseMirror-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #374151;
+      transition: background 0.12s, color 0.12s;
+
+      svg {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+      }
+
+      &:hover {
+        background: #e5e7eb;
+        color: var(--accent);
+      }
+
+      &.ProseMirror-icon-active,
+      &[class*='active'] {
+        background: #ede9fe;
+        color: var(--accent);
+      }
+    }
+
+    .ProseMirror-menuseparator {
+      width: 1px;
+      background: var(--border);
+      margin: 4px 4px;
+    }
+
+    // Prosemirror-menu dropdown (e.g. Table)
+    .ProseMirror-menu-dropdown-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .ProseMirror-menu-dropdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #374151;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+
+      &::after {
+        content: '▾';
+        font-size: 10px;
+        opacity: 0.6;
+      }
+
+      &:hover {
+        background: #e5e7eb;
+        color: var(--accent);
+      }
+
+      &.ProseMirror-menu-disabled {
+        opacity: 0.4;
+        cursor: default;
+        pointer-events: none;
+      }
+    }
+
+    .ProseMirror-menu-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 200;
+      min-width: 160px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
+      padding: 4px 0;
+
+      .ProseMirror-menu-dropdown-item {
+        padding: 6px 14px;
+        font-size: 13px;
+        color: #374151;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+          background: #ede9fe;
+          color: var(--accent);
+        }
+
+        &.ProseMirror-menu-disabled {
+          opacity: 0.4;
+          cursor: default;
+          pointer-events: none;
+        }
+      }
+    }
+
+    // Dropdown selects (headings, etc.)
+    select {
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 4px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+
+      &:focus {
+        border-color: var(--accent);
+      }
+    }
+  }
+
+  // The actual editable area
+  .ProseMirror {
+    min-height: var(--min-height, 160px);
+    padding: 14px 18px;
+    outline: none;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+    caret-color: var(--accent);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+
+    // Typography
+    p { margin: 0 0 0.75em; }
+    h1 { font-size: 1.9em; font-weight: 700; margin: 0.5em 0; }
+    h2 { font-size: 1.55em; font-weight: 700; margin: 0.5em 0; }
+    h3 { font-size: 1.25em; font-weight: 600; margin: 0.5em 0; }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 0.75em 0;
+      padding: 0.3em 0 0.3em 1em;
+      color: #6b7280;
+      font-style: italic;
+    }
+    code {
+      background: #f3f4f6;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 14px 18px;
+      border-radius: 6px;
+      overflow-x: auto;
+      code { background: none; padding: 0; color: inherit; }
+    }
+    ul, ol { padding-left: 1.5em; margin: 0.4em 0 0.75em; }
+    li { margin-bottom: 0.25em; }
+
+    // Tables
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0.75em 0;
+      overflow: hidden;
+
+      td, th {
+        border: 1px solid #000;
+        padding: 6px 10px;
+        min-width: 60px;
+        vertical-align: top;
+        box-sizing: border-box;
+        position: relative;
+
+        > * { margin: 0; }
+      }
+
+      th {
+        font-weight: 600;
+        background: #f9fafb;
+        text-align: left;
+      }
+
+      .selectedCell::after {
+        z-index: 2;
+        position: absolute;
+        content: '';
+        left: 0; right: 0; top: 0; bottom: 0;
+        background: rgba(108, 99, 255, 0.12);
+        pointer-events: none;
+      }
+    }
+
+    // Selection highlight
+    ::selection { background: rgba(108, 99, 255, 0.2); }
+
+    // ProseMirror gap cursor
+    .ProseMirror-gapcursor:after {
+      border-top: 1px solid var(--accent);
+    }
+  }
+}
+
+// ─── Placeholder ─────────────────────────────────────────────────────────────
+.pm-editor-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 18px;
+  // account for toolbar height (~46px) – we use a generous top shift
+  margin-top: 46px;
+  pointer-events: none;
+  color: var(--placeholder);
+  font-size: 15px;
+  line-height: 1.75;
+  font-style: italic;
+
+  // Hide when editor has real content (ProseMirror adds is-editor-empty via plugin,
+  // but we rely on the simpler approach: hide when .ProseMirror is not empty)
+  .pm-editor-body .ProseMirror:not(:empty) ~ & {
+    display: none;
+  }
+}
+
+// When ProseMirror renders at least one non-empty node the placeholder hides
+// via a sibling selector trick injected in the host:
+.pm-editor-host:has(.ProseMirror p:not(:empty)) .pm-editor-placeholder,
+.pm-editor-host:has(.ProseMirror li) .pm-editor-placeholder,
+.pm-editor-host:has(.ProseMirror h1, .ProseMirror h2, .ProseMirror h3) .pm-editor-placeholder {
+  display: none;
+}
+
+// ─── Widget toolbar ──────────────────────────────────────────────────────────
+
+.pm-widget-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--toolbar-bg);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.pm-insert-widget-btn {
+  padding: 4px 12px;
+  border: 1px solid #4a90d9;
+  border-radius: 4px;
+  background: #e8f0fe;
+  color: #1a56db;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #c7d7fd;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
